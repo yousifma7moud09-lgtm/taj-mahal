@@ -1,7 +1,7 @@
 {
-  "name": "مطعم تاج محل - نظام الموظفين",
+  "name": "تاج محل — إدارة الصالة",
   "short_name": "تاج محل",
-  "description": "حضور وانصراف وطلبات الموظفين — نسخة تجريبية للعرض",
+  "description": "نظام إدارة موظفي الصالة — نسخة تجريبية للعرض",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -9,8 +9,8 @@
   "id": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FBF7EF",
-  "theme_color": "#7A1F2B",
+  "background_color": "#F7F4EC",
+  "theme_color": "#0F5B4A",
   "icons": [
     {
       "src": "icon-192.png",
