@@ -1,5 +1,5 @@
 // Service worker: network-first; app shell cached so the app opens offline (needed for Chrome install). Data is never cached.
-const CACHE = 'taj-shell-v18';
+const CACHE = 'taj-shell-v19';
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
     e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
@@ -9,7 +9,10 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
     const req = e.request;
-    if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+    if (req.method !== 'GET') return;
+    // بلوب/داتا مش طلبات شبكة — لازم تعدي للمتصفح زي ما هي عشان التحميل يشتغل
+    if (!/^https?:/i.test(req.url)) return;
+    if (new URL(req.url).origin !== self.location.origin) return;
     e.respondWith(
         fetch(req).then((res) => {
             if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
