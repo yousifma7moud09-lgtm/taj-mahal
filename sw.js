@@ -1,5 +1,5 @@
 // Service worker: network-first; app shell cached so the app opens offline (needed for Chrome install). Data is never cached.
-const CACHE = 'taj-shell-v21';
+const CACHE = 'taj-shell-v22';
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
     e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
